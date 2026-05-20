@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elisabeth Thomson — Product Builder</title>
+  <style>
+    :root {
+      --navy:  #1C2F4A;
+      --slate: #4A5568;
+      --muted: #9AA5B4;
+      --ice:   #EEF2F7;
+      --white: #FFFFFF;
+      --accent:#3B82F6;
+      --green: #10B981;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      background: var(--white);
+      color: var(--slate);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 clamp(1.5rem, 6vw, 5rem);
+      height: 60px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(28,47,74,0.08);
+    }
+    .nav-logo {
+      font-weight: 700; font-size: 1rem; color: var(--navy);
+      text-decoration: none; letter-spacing: -0.02em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-size: 0.875rem;
+      color: var(--slate); font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--navy); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 7rem clamp(1.5rem, 6vw, 5rem) 4rem;
+      background: linear-gradient(160deg, #F8FAFF 0%, var(--white) 60%);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute; top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(59,130,246,0.07) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-eyebrow {
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 800; color: var(--navy);
+      letter-spacing: -0.03em; line-height: 1.05;
+      max-width: 16ch;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero-sub {
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      color: var(--slate); max-width: 52ch;
+      margin-bottom: 2.5rem; line-height: 1.7;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.7rem 1.5rem; border-radius: 8px;
+      font-size: 0.9rem; font-weight: 600;
+      text-decoration: none; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-primary { background: var(--navy); color: var(--white); }
+    .btn-primary:hover { background: #243d5e; transform: translateY(-1px); }
+    .btn-outline { border: 1.5px solid var(--navy); color: var(--navy); background: transparent; }
+    .btn-outline:hover { background: var(--navy); color: var(--white); transform: translateY(-1px); }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      overflow: hidden;
+      background: var(--navy);
+      padding: 0.85rem 0;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .marquee-track {
+      display: flex; gap: 0;
+      animation: marquee 80s linear infinite;
+      width: max-content;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+    .marquee-item {
+      display: flex; align-items: center; gap: 1.5rem;
+      padding: 0 1.5rem;
+      white-space: nowrap;
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+    }
+    .marquee-item span.dot {
+      width: 3px; height: 3px; border-radius: 50%;
+      background: rgba(59,130,246,0.6); flex-shrink: 0;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── STATS ── */
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1px; background: var(--ice);
+      border-bottom: 1px solid var(--ice);
+    }
+    .stat { background: var(--white); padding: 2rem 1.75rem; text-align: center; }
+    .stat-number {
+      font-size: 2.2rem; font-weight: 800; color: var(--navy);
+      letter-spacing: -0.04em; line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .stat-label {
+      font-size: 0.78rem; color: var(--muted);
+      font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem clamp(1.5rem, 6vw, 5rem); scroll-margin-top: 60px; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 800; color: var(--navy);
+      letter-spacing: -0.03em; line-height: 1.1;
+      margin-bottom: 3rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--ice); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: start;
+    }
+    .about-text p { margin-bottom: 1rem; font-size: 1rem; line-height: 1.8; }
+    .about-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+    .pill {
+      padding: 0.3rem 0.85rem; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 600;
+      background: var(--white); color: var(--navy);
+      border: 1px solid rgba(28,47,74,0.15);
+    }
+    .about-values { display: flex; flex-direction: column; gap: 1.25rem; }
+    .value-card {
+      background: var(--white); border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      border: 1px solid rgba(28,47,74,0.08);
+    }
+    .value-card h4 { font-size: 0.9rem; font-weight: 700; color: var(--navy); margin-bottom: 0.3rem; }
+    .value-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── WORK ── */
+    .timeline { display: flex; flex-direction: column; }
+    .timeline-item {
+      display: grid; grid-template-columns: 200px 1fr;
+      gap: 2rem; padding: 2.5rem 0;
+      border-bottom: 1px solid var(--ice);
+    }
+    .timeline-item:last-child { border-bottom: none; }
+    .tl-meta { padding-top: 0.25rem; }
+    .tl-dates {
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+    .tl-company { font-size: 1rem; font-weight: 700; color: var(--navy); }
+    .tl-location { font-size: 0.8rem; color: var(--muted); margin-top: 0.1rem; }
+    .tl-content h3 { font-size: 1.15rem; font-weight: 700; color: var(--navy); margin-bottom: 0.75rem; }
+    .tl-content ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+    .tl-content ul li {
+      font-size: 0.9rem; color: var(--slate); line-height: 1.7;
+      padding-left: 1.2rem; position: relative;
+    }
+    .tl-content ul li::before { content: "–"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+    .tl-tag {
+      display: inline-flex; align-items: center;
+      padding: 0.2rem 0.65rem; border-radius: 6px;
+      font-size: 0.72rem; font-weight: 600; margin-bottom: 0.75rem;
+      background: rgba(59,130,246,0.08); color: var(--accent);
+    }
+    .tl-tag.current { background: rgba(16,185,129,0.1); color: var(--green); }
+
+    /* ── PROJECTS BENTO ── */
+    #projects { background: var(--ice); }
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto auto;
+      gap: 1rem;
+    }
+    .bento-card {
+      background: var(--white); border-radius: 16px;
+      padding: 1.75rem; border: 1px solid rgba(28,47,74,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex; flex-direction: column; gap: 0.75rem;
+    }
+    .bento-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(28,47,74,0.1); }
+
+    /* featured card: spans 2 cols, dark background */
+    .bento-card.featured {
+      grid-column: span 2;
+      background: var(--navy);
+      border-color: transparent;
+    }
+    .bento-card.featured h3 { color: var(--white); }
+    .bento-card.featured p { color: rgba(255,255,255,0.6); }
+    .bento-card.featured .project-metric { color: #6EE7B7; }
+    .bento-card.featured .project-icon { background: rgba(255,255,255,0.1); }
+
+    /* wide card: full width, horizontal layout */
+    .bento-card.wide {
+      grid-column: span 3;
+      flex-direction: row; align-items: center; gap: 2rem;
+    }
+    .bento-card.wide .bento-body { flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
+    .bento-card.wide .bento-aside {
+      display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .project-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--ice); flex-shrink: 0;
+    }
+    .bento-card h3 { font-size: 1rem; font-weight: 700; color: var(--navy); }
+    .bento-card p { font-size: 0.86rem; color: var(--slate); line-height: 1.7; flex: 1; }
+    .project-metric {
+      font-size: 0.78rem; font-weight: 700;
+      color: var(--green); letter-spacing: 0.02em;
+    }
+    .project-link {
+      font-size: 0.8rem; font-weight: 600; color: var(--accent);
+      text-decoration: none; display: inline-flex; align-items: center; gap: 0.25rem;
+    }
+    .project-link:hover { text-decoration: underline; }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .skill-group { padding: 1.5rem; border: 1px solid var(--ice); border-radius: 12px; }
+    .skill-group h4 {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .skill-tag {
+      padding: 0.25rem 0.7rem; border-radius: 6px;
+      font-size: 0.8rem; font-weight: 500;
+      background: var(--ice); color: var(--slate);
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--navy); color: var(--white); text-align: center; }
+    #contact .section-label { color: rgba(255,255,255,0.5); }
+    #contact .section-title { color: var(--white); margin-bottom: 1rem; }
+    #contact p { color: rgba(255,255,255,0.7); max-width: 44ch; margin: 0 auto 2.5rem; font-size: 1rem; }
+    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .contact-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.7rem 1.5rem; border-radius: 8px;
+      font-size: 0.9rem; font-weight: 600;
+      text-decoration: none; transition: all 0.2s;
+      border: 1.5px solid rgba(255,255,255,0.25); color: var(--white);
+    }
+    .contact-link:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.5); }
+    .contact-link.primary { background: var(--white); color: var(--navy); border-color: var(--white); }
+    .contact-link.primary:hover { background: rgba(255,255,255,0.9); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 1.5rem;
+      font-size: 0.78rem; color: var(--muted);
+      border-top: 1px solid var(--ice);
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .bento { grid-template-columns: repeat(2, 1fr); }
+      .bento-card.featured { grid-column: span 2; }
+      .bento-card.wide { grid-column: span 2; flex-direction: column; }
+      .bento-card.wide .bento-aside { align-items: flex-start; }
+    }
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .timeline-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      .tl-meta { display: flex; gap: 1rem; align-items: baseline; }
+      nav { padding: 0 1.25rem; }
+      .nav-links { gap: 1.25rem; }
+    }
+    @media (max-width: 600px) {
+      .bento { grid-template-columns: 1fr; }
+      .bento-card.featured,
+      .bento-card.wide { grid-column: span 1; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Elisabeth Thomson</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Director of Product · Builder · New York, NY</p>
+  <h1>I build products<br>people <span>actually use.</span></h1>
+  <p class="hero-sub">
+    6+ years shipping consumer products at scale. At HqO I took a platform from 0 to 59k+ MAU,
+    grew events engagement 76%, and built AI tooling that saves my team hours every week.
+    Cursor, V0, and Claude Code alongside traditional product craft.
+  </p>
+  <div class="hero-actions">
+    <a href="#work" class="btn btn-primary">See my work</a>
+    <a href="#contact" class="btn btn-outline">Get in touch</a>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <div class="marquee-item">Consumer UX <span class="dot"></span></div>
+    <div class="marquee-item">Figma <span class="dot"></span></div>
+    <div class="marquee-item">Amplitude <span class="dot"></span></div>
+    <div class="marquee-item">Vibe Coding <span class="dot"></span></div>
+    <div class="marquee-item">LLM Products <span class="dot"></span></div>
+    <div class="marquee-item">Cursor <span class="dot"></span></div>
+    <div class="marquee-item">V0 <span class="dot"></span></div>
+    <div class="marquee-item">Claude Code <span class="dot"></span></div>
+    <div class="marquee-item">Growth Loops <span class="dot"></span></div>
+    <div class="marquee-item">Continuous Discovery <span class="dot"></span></div>
+    <div class="marquee-item">Retention <span class="dot"></span></div>
+    <div class="marquee-item">Experimentation <span class="dot"></span></div>
+    <div class="marquee-item">Vercel <span class="dot"></span></div>
+    <div class="marquee-item">OKRs <span class="dot"></span></div>
+    <div class="marquee-item">Snowflake <span class="dot"></span></div>
+    <div class="marquee-item">Personalization <span class="dot"></span></div>
+    <!-- duplicate for seamless loop -->
+    <div class="marquee-item">Consumer UX <span class="dot"></span></div>
+    <div class="marquee-item">Figma <span class="dot"></span></div>
+    <div class="marquee-item">Amplitude <span class="dot"></span></div>
+    <div class="marquee-item">Vibe Coding <span class="dot"></span></div>
+    <div class="marquee-item">LLM Products <span class="dot"></span></div>
+    <div class="marquee-item">Cursor <span class="dot"></span></div>
+    <div class="marquee-item">V0 <span class="dot"></span></div>
+    <div class="marquee-item">Claude Code <span class="dot"></span></div>
+    <div class="marquee-item">Growth Loops <span class="dot"></span></div>
+    <div class="marquee-item">Continuous Discovery <span class="dot"></span></div>
+    <div class="marquee-item">Retention <span class="dot"></span></div>
+    <div class="marquee-item">Experimentation <span class="dot"></span></div>
+    <div class="marquee-item">Vercel <span class="dot"></span></div>
+    <div class="marquee-item">OKRs <span class="dot"></span></div>
+    <div class="marquee-item">Snowflake <span class="dot"></span></div>
+    <div class="marquee-item">Personalization <span class="dot"></span></div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-number" data-target="59" data-suffix="k+">0</div>
+    <div class="stat-label">Platform MAU</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number" data-target="76" data-prefix="+">0</div>
+    <div class="stat-label">Events MAU growth %</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number" data-target="21" data-suffix="%">0</div>
+    <div class="stat-label">DAU/MAU stickiness</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number" data-target="3" data-prefix="$" data-suffix="M">0</div>
+    <div class="stat-label">ARR from AI prototypes</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number" data-target="28" data-suffix="%">0</div>
+    <div class="stat-label">AI feature adoption</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number" data-target="5">0</div>
+    <div class="stat-label">Squads, 15 engineers</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <p class="section-label">About</p>
+      <h2 class="section-title" style="margin-bottom:1.5rem">Discovery to deploy.<br>Strategy to spec.</h2>
+      <p>
+        I'm a Director of Product and a full IC. I own strategy and OKRs across five squads,
+        and I'm also the one writing the tickets, running the user interviews, and shipping the prototypes.
+      </p>
+      <p>
+        My background spans consumer UX, data intelligence, and AI. I've built personalization systems,
+        LLM-powered dashboards, commerce workflows, and internal AI agents.
+      </p>
+      <p>
+        Lately I've been leaning hard into AI-assisted building: using Cursor, V0, and Claude Code to
+        prototype faster, test riskier ideas, and get to signal before writing a single eng ticket.
+      </p>
+      <div class="about-pills">
+        <span class="pill">Consumer UX</span>
+        <span class="pill">AI / LLM products</span>
+        <span class="pill">Growth &amp; retention</span>
+        <span class="pill">Vibe coding</span>
+        <span class="pill">Data-driven</span>
+        <span class="pill">Continuous discovery</span>
+      </div>
+    </div>
+    <div class="about-values">
+      <div class="value-card reveal">
+        <h4>Build to learn, not to plan</h4>
+        <p>I prototype before I write a PRD. A 2-hour V0 spike eliminates a week of debate.</p>
+      </div>
+      <div class="value-card reveal">
+        <h4>Metrics without manipulation</h4>
+        <p>I track real engagement: DAU/MAU stickiness, waitlist fill rates, retention curves. Not vanity outputs.</p>
+      </div>
+      <div class="value-card reveal">
+        <h4>Director by title, builder by practice</h4>
+        <p>I write the acceptance criteria, review the Figma, and push the prototype.</p>
+      </div>
+      <div class="value-card reveal">
+        <h4>Kill what isn't working</h4>
+        <p>Behavioral data tells me what to sunset and where to double down.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <p class="section-label">Experience</p>
+  <h2 class="section-title">Where I've shipped</h2>
+
+  <div class="timeline">
+
+    <div class="timeline-item reveal">
+      <div class="tl-meta">
+        <div class="tl-dates">Apr 2026 – Present</div>
+        <div class="tl-company">HqO</div>
+        <div class="tl-location">New York, NY</div>
+      </div>
+      <div class="tl-content">
+        <span class="tl-tag current">Current role</span>
+        <h3>Director of Product</h3>
+        <ul>
+          <li>Set strategy, OKRs, and portfolio priorities across 5 agile squads (15 engineers) on a 59k+ MAU consumer platform: consumer experience, data/intelligence, smart building, access, and service requests.</li>
+          <li>Built <strong>Clawbot</strong>, an internal AI agent that auto-scores and routes Linear tickets by ARR impact, saving 4 hrs/week per PM and improving sprint planning accuracy across all squads.</li>
+          <li>Architected the <strong>Intelligence Dashboard</strong>: LLM classification, KPI workflow tracking, and the platform's first conversational AI interface. Drove 28% AI feature adoption and a 14% engagement lift since launch.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="tl-meta">
+        <div class="tl-dates">Dec 2023 – Mar 2026</div>
+        <div class="tl-company">HqO</div>
+        <div class="tl-location">New York, NY</div>
+      </div>
+      <div class="tl-content">
+        <h3>Product Manager</h3>
+        <ul>
+          <li>Drove full redesign of the consumer web app from zero to 1,900 MAU in months. +32% user interactions and +10% registration conversion via iterative onboarding discovery.</li>
+          <li>Launched a curated events and scheduling module with personalized discovery and waitlisting. Events MAU grew 76% over 10 months (3,309 to 5,814).</li>
+          <li>Shipped Service Requests commerce: checkout, credits, invoicing, inventory management, and scaled pricing, bringing end-to-end transaction capability to the platform.</li>
+          <li>Generated AI-assisted code prototypes using Cursor, V0, and Claude Code; deployed across 250+ sales campaigns: 157 MQLs, 250 new contacts, $3M ARR.</li>
+          <li>Led continuous discovery via SUS testing, user interviews, and journey mapping; defined API structure and data models across Intelligence Dashboard, Events, and web platform.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="tl-meta">
+        <div class="tl-dates">Jan – Dec 2023</div>
+        <div class="tl-company">HqO</div>
+        <div class="tl-location">New York, NY</div>
+      </div>
+      <div class="tl-content">
+        <h3>Manager, Implementation</h3>
+        <ul>
+          <li>Embedded product owner across engineering and design: authored user stories, acceptance criteria, and GTM documentation; streamlined onboarding for 45+ enterprise clients.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="tl-meta">
+        <div class="tl-dates">Jan 2019 – Apr 2021</div>
+        <div class="tl-company">Rapid7</div>
+        <div class="tl-location">Boston, MA</div>
+      </div>
+      <div class="tl-content">
+        <h3>Customer Onboarding &amp; Success</h3>
+        <ul>
+          <li>Cut onboarding time 30% through structured success planning; grew renewal rates 15% via proactive adoption analysis across 100+ enterprise accounts.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">Selected Projects</p>
+  <h2 class="section-title">Things I've built</h2>
+
+  <div class="bento">
+
+    <!-- Featured: spans 2 cols -->
+    <div class="bento-card featured reveal">
+      <div class="project-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <h3>Consumer Web App Redesign</h3>
+      <p>Led strategy, discovery, design, and launch of a fully redesigned end-user platform. Zero to 1,900 MAU in months.</p>
+      <div class="project-metric">+32% engagement · +10% registration conversion</div>
+    </div>
+
+    <!-- 1 col -->
+    <div class="bento-card reveal">
+      <div class="project-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C2F4A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><line x1="12" y1="7" x2="12" y2="11"/><line x1="8" y1="15" x2="8" y2="15" stroke-width="2.5"/><line x1="12" y1="15" x2="12" y2="15" stroke-width="2.5"/><line x1="16" y1="15" x2="16" y2="15" stroke-width="2.5"/></svg>
+      </div>
+      <h3>Clawbot</h3>
+      <p>Internal AI agent that auto-scores and routes Linear tickets by ARR impact. Deployed across all 5 product squads.</p>
+      <div class="project-metric">4 hrs/week saved per PM</div>
+    </div>
+
+    <!-- 1 col -->
+    <div class="bento-card reveal">
+      <div class="project-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C2F4A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><circle cx="8" cy="15" r="1" fill="#1C2F4A"/><circle cx="12" cy="15" r="1" fill="#1C2F4A"/><circle cx="16" cy="15" r="1" fill="#1C2F4A"/></svg>
+      </div>
+      <h3>Events &amp; Discovery Platform</h3>
+      <p>Curated scheduling with personalized discovery, waitlisting, and social programming. High-demand events consistently fill waitlists.</p>
+      <div class="project-metric">+76% Events MAU · +35% feature utilization</div>
+    </div>
+
+    <!-- 1 col -->
+    <div class="bento-card reveal">
+      <div class="project-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C2F4A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <h3>Intelligence Dashboard</h3>
+      <p>LLM classification, KPI workflow tracking, and the platform's first conversational AI interface. Rapid experimentation without eng overhead.</p>
+      <div class="project-metric">28% AI adoption · 14% engagement lift</div>
+    </div>
+
+    <!-- 1 col -->
+    <div class="bento-card reveal">
+      <div class="project-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C2F4A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      </div>
+      <h3>Service Requests Commerce</h3>
+      <p>End-to-end commerce: checkout, credits, invoicing, inventory, and scaled pricing. Full transaction capability on the consumer platform.</p>
+      <div class="project-metric">Full commerce stack, shipped</div>
+    </div>
+
+    <!-- Wide: full width with live link -->
+    <div class="bento-card wide reveal">
+      <div class="bento-body">
+        <div class="project-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1C2F4A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+        </div>
+        <h3>Product Builder Site</h3>
+        <p>Vibe-coded and shipped this site using Claude Code and Vercel. Solo, idea to production.</p>
+      </div>
+      <div class="bento-aside">
+        <a class="project-link" href="https://vercel.com/lizthomson11s-projects/v0-product-manager-portfolio" target="_blank" rel="noopener" style="font-size:0.9rem">View project ↗</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">Skills</p>
+  <h2 class="section-title">How I work</h2>
+
+  <div class="skills-grid">
+    <div class="skill-group reveal">
+      <h4>Product</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">Roadmapping</span>
+        <span class="skill-tag">Agile</span>
+        <span class="skill-tag">Consumer UX</span>
+        <span class="skill-tag">Personalization</span>
+        <span class="skill-tag">Growth Loops</span>
+        <span class="skill-tag">Retention</span>
+        <span class="skill-tag">Experimentation</span>
+        <span class="skill-tag">GTM Planning</span>
+        <span class="skill-tag">Post-Launch Optimization</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <h4>Building &amp; AI</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">Cursor</span>
+        <span class="skill-tag">V0</span>
+        <span class="skill-tag">Claude Code</span>
+        <span class="skill-tag">Vercel</span>
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">Linear</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <h4>Data &amp; Analytics</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">Amplitude</span>
+        <span class="skill-tag">Snowflake</span>
+        <span class="skill-tag">Omni</span>
+        <span class="skill-tag">Metabase</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <h4>GTM &amp; CRM</h4>
+      <div class="skill-tags">
+        <span class="skill-tag">HubSpot</span>
+        <span class="skill-tag">Salesforce</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Contact</p>
+  <h2 class="section-title">Say hello.</h2>
+  <p>Product leadership, AI-native development, consumer products. If any of that sounds interesting, reach out.</p>
+  <div class="contact-links">
+    <a class="contact-link primary" href="mailto:lizthomson11@gmail.com">lizthomson11@gmail.com</a>
+    <a class="contact-link" href="https://linkedin.com/in/elisabeth-thomson" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 Elisabeth Thomson · New York, NY
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Animated stat counters
+  const statObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = +el.dataset.target;
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      const duration = 1200;
+      const start = performance.now();
+      const tick = (now) => {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = prefix + Math.round(eased * target) + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      statObserver.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.stat-number[data-target]').forEach(el => statObserver.observe(el));
+</script>
+</body>
+</html>
